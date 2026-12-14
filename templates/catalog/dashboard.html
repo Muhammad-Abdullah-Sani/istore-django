@@ -1,0 +1,60 @@
+{% extends 'includes/base.html' %}{% load static %}{% block title %}Dashboard · I Store{% endblock %}{% block extra_css %}<link rel="stylesheet" href="{% static 'css/dashboard.css' %}" />{% endblock %}{% block main %}
+<main class="container">
+  {% include 'includes/messages.html' %}
+
+  <section class="welcome">
+    <p class="eyebrow">Dashboard</p>
+    <h1>Welcome back, <span id="welcome-name">{{ user.first_name|default:user.email }}</span>.</h1>
+    <p>Explore the latest Apple products in our store.</p>
+  </section>
+
+  <section class="stats">
+    <div class="stat"><span class="stat-num" id="stat-total">{{ total }}</span><span class="stat-label">Products</span></div>
+    <div class="stat"><span class="stat-num" id="stat-instock">{{ in_stock }}</span><span class="stat-label">In stock</span></div>
+    <div class="stat"><span class="stat-num" id="stat-cats">{{ category_count }}</span><span class="stat-label">Categories</span></div>
+  </section>
+
+  <section class="tiles">
+    {% for t in tiles %}
+    <a class="tile" href="{% url 'catalog:products' t.key %}">
+      <h3>{{ t.label }}</h3>
+      <p>{{ t.blurb }}</p>
+      <span class="tile-count">{{ t.count }} item{{ t.count|pluralize }} &rsaquo;</span>
+    </a>
+    {% endfor %}
+  </section>
+
+  <section class="catalog" id="catalog">
+    <h2 class="section-title">Full catalog</h2>
+    <form class="search" method="get" action="{% url 'catalog:dashboard' %}#catalog">
+      <input type="search" name="q" value="{{ query }}" placeholder="Search all products" />
+      <button type="submit" class="btn">Search</button>
+    </form>
+    <div id="products">
+      {% if results is not None %}
+        {% if results %}
+        <p class="result-count">{{ results|length }} result{{ results|length|pluralize }} for &ldquo;{{ query }}&rdquo;</p>
+        <div class="cards">
+          {% for p in results %}
+          <article class="card">
+            <a class="card-img{% if not p.image %} no-img{% endif %}" href="{% url 'catalog:products' p.category %}">{% if p.image %}<img src="{{ p.image }}" alt="{{ p.name }}" loading="lazy" referrerpolicy="no-referrer" />{% else %}No image{% endif %}</a>
+            <div class="card-body">
+              <h3 class="card-name">{{ p.name }}</h3>
+              {% if p.variant %}<p class="card-variant">{{ p.variant }}</p>{% endif %}
+              <p class="card-price">Rs {{ p.price|floatformat:"0g" }}</p>
+              {% if p.status == 'coming_soon' %}<p class="card-status">Coming soon</p>{% elif p.stock <= 0 %}<p class="card-status">Out of stock</p>{% endif %}
+            </div>
+            <div class="card-actions">
+              <a class="btn" href="{% url 'catalog:products' p.category %}">View in {{ p.category_label }} &rarr;</a>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+        {% else %}
+        <p class="empty">No products found for &ldquo;{{ query }}&rdquo;.</p>
+        {% endif %}
+      {% endif %}
+    </div>
+  </section>
+</main>
+{% endblock %}

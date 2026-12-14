@@ -1,0 +1,716 @@
+body[data-category="tablets"] {
+  --tb-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  background: #0d0b12 !important;
+  color: #f5f5f7;
+  overflow-x: clip;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body[data-category="tablets"] .page-wrap {
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+body[data-category="tablets"] ::selection {
+  background: #bf5af2;
+  color: #fff;
+}
+
+body[data-category="tablets"] a:focus-visible,
+body[data-category="tablets"] button:focus-visible,
+body[data-category="tablets"] input:focus-visible {
+  outline: 2px solid #bf5af2;
+  outline-offset: 3px;
+}
+
+body[data-category="tablets"] .nav {
+  background: rgba(13, 11, 18, 0.78) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+}
+
+body[data-category="tablets"] .brand {
+  color: #fff !important;
+  transition: transform 0.25s ease, text-shadow 0.25s ease;
+}
+
+body[data-category="tablets"] .brand:hover {
+  transform: scale(1.05);
+  text-shadow: 0 0 18px rgba(191, 90, 242, 0.75);
+}
+
+body[data-category="tablets"] .nav-links a {
+  position: relative;
+  color: #a1a1a6 !important;
+  transition: color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+body[data-category="tablets"] .nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 2px;
+  width: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #bf5af2, #ff6fb5);
+  transform: translateX(-50%);
+  transition: width 0.3s ease;
+}
+
+body[data-category="tablets"] .nav-links a:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #fff !important;
+  transform: translateY(-1px);
+}
+
+body[data-category="tablets"] .nav-links a:hover::after {
+  width: 55%;
+}
+
+body[data-category="tablets"] .nav-links a.active {
+  background: rgba(191, 90, 242, 0.17) !important;
+  color: #fff !important;
+  box-shadow: inset 0 0 0 1px rgba(191, 90, 242, 0.55),
+    0 0 20px rgba(191, 90, 242, 0.3);
+}
+
+body[data-category="tablets"] .nav-links a.active::after {
+  width: 0;
+}
+
+body[data-category="tablets"] .nav-links a.admin-link {
+  color: #ffc2e3 !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 111, 181, 0.45);
+}
+
+body[data-category="tablets"] .nav-user a#nav-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #f5f5f7 !important;
+}
+
+body[data-category="tablets"] .nav-user a#nav-name::before {
+  content: "";
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #bf5af2, #ff6fb5);
+  box-shadow: 0 0 12px rgba(191, 90, 242, 0.65);
+}
+
+body[data-category="tablets"] .nav-user a#nav-name:hover {
+  color: #d9a0ff !important;
+}
+
+body[data-category="tablets"] .nav-user .logout {
+  padding: 6px 16px;
+  border: 1px solid rgba(255, 107, 107, 0.5);
+  border-radius: 999px;
+  color: #ff7b72 !important;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+body[data-category="tablets"] .nav-user .logout:hover {
+  background: #ff453a;
+  color: #fff !important;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(255, 69, 58, 0.4);
+}
+
+body[data-category="tablets"] .hero {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100vw;
+  max-width: none;
+  margin: 0 0 0 calc(50% - 50vw);
+  min-height: 620px;
+  padding: 90px 24px 80px;
+  color: #f5f5f7;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background-color: #0d0b12 !important;
+  background-image:
+    radial-gradient(55% 70% at 10% 0%, rgba(191, 90, 242, 0.38), transparent 62%),
+    radial-gradient(45% 70% at 92% 8%, rgba(255, 111, 181, 0.28), transparent 62%),
+    radial-gradient(60% 60% at 50% 125%, rgba(255, 159, 10, 0.16), transparent 60%),
+    linear-gradient(180deg, #0d0b12, #17131f) !important;
+}
+
+body[data-category="tablets"] .hero > * {
+  position: relative;
+  z-index: 2;
+  animation: tb-rise 0.8s var(--tb-ease) backwards;
+}
+
+body[data-category="tablets"] .hero h1 {
+  margin: 0 0 16px;
+  color: #ffffff !important;
+  font-size: clamp(46px, 8vw, 86px);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+  text-shadow: 0 0 40px rgba(191, 90, 242, 0.55);
+}
+
+body[data-category="tablets"] .hero h1::after {
+  content: "";
+  display: block;
+  width: 90px;
+  height: 5px;
+  margin: 16px auto 0;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #ff9f0a, #ff6fb5, #bf5af2);
+}
+
+body[data-category="tablets"] .hero p {
+  max-width: 520px;
+  margin: 0 auto 28px;
+  color: #b4b0bc !important;
+  font-size: clamp(16px, 2.2vw, 20px);
+  animation-delay: 0.12s;
+}
+
+body[data-category="tablets"] .hero-actions {
+  max-width: 560px;
+  gap: 14px;
+  animation-delay: 0.24s;
+}
+
+body[data-category="tablets"] .hero::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: calc(50% - 230px);
+  right: 10%;
+  box-sizing: border-box;
+  width: 330px;
+  height: 450px;
+  border: 12px solid #101015;
+  border-radius: 38px;
+  background-image:
+    radial-gradient(circle, #23232e 4px, transparent 5px),
+    linear-gradient(125deg, rgba(255, 255, 255, 0.25), transparent 38%),
+    radial-gradient(70% 55% at 20% 18%, #ff6fb5, transparent 65%),
+    radial-gradient(65% 60% at 90% 40%, #ff9f0a, transparent 65%),
+    radial-gradient(80% 70% at 30% 105%, #5e5ce6, transparent 65%),
+    linear-gradient(160deg, #6a2bd9, #1a0f3a);
+  background-size: 14px 14px, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+  background-position: 50% 8px, 0 0, 0 0, 0 0, 0 0, 0 0;
+  background-repeat: no-repeat;
+  box-shadow:
+    0 0 0 3px #c9c9d2,
+    0 40px 80px rgba(0, 0, 0, 0.6),
+    0 0 110px rgba(191, 90, 242, 0.4);
+  transform: rotate(-4deg);
+  animation: tb-float-a 6.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+body[data-category="tablets"] .hero::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  top: calc(50% - 120px);
+  right: calc(10% - 58px);
+  box-sizing: border-box;
+  width: 15px;
+  height: 330px;
+  border-radius: 8px 8px 3px 3px;
+  background-image:
+    linear-gradient(#3a3a42, #3a3a42),
+    linear-gradient(90deg, #cfcfd6, #ffffff 45%, #b9b9c2);
+  background-size: 100% 22px, 100% 100%;
+  background-position: 0 100%, 0 0;
+  background-repeat: no-repeat;
+  box-shadow: 0 20px 36px rgba(0, 0, 0, 0.55);
+  transform: rotate(14deg);
+  animation: tb-float-b 6.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+body[data-category="tablets"] .btn {
+  position: relative;
+  z-index: 0;
+  overflow: hidden;
+  font-weight: 600;
+  transition: transform 0.2s ease, box-shadow 0.25s ease, background 0.2s ease,
+    color 0.2s ease, border-color 0.2s ease;
+}
+
+body[data-category="tablets"] .btn::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: -70%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.6s ease;
+  pointer-events: none;
+}
+
+body[data-category="tablets"] .btn:hover:not(:disabled)::before {
+  left: 130%;
+}
+
+body[data-category="tablets"] .btn:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+body[data-category="tablets"] .hero .btn,
+body[data-category="tablets"] .cards .btn.buy {
+  background: rgba(191, 90, 242, 0.17) !important;
+  color: #fff !important;
+  border: 1px solid rgba(191, 90, 242, 0.65) !important;
+  box-shadow: 0 0 18px rgba(191, 90, 242, 0.25);
+}
+
+body[data-category="tablets"] .hero .btn:hover:not(:disabled),
+body[data-category="tablets"] .cards .btn.buy:hover:not(:disabled) {
+  background: linear-gradient(135deg, #9b3fd6, #bf5af2) !important;
+  border-color: #bf5af2 !important;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(155, 63, 214, 0.55);
+}
+
+body[data-category="tablets"] .hero .btn {
+  padding: 12px 28px;
+  font-size: 15px;
+}
+
+body[data-category="tablets"] .hero .search {
+  flex-wrap: nowrap;
+  gap: 6px;
+  margin: 0;
+  padding: 6px;
+  background: rgba(255, 255, 255, 0.07) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  border-radius: 999px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+body[data-category="tablets"] .hero .search:hover {
+  background: rgba(255, 255, 255, 0.11) !important;
+}
+
+body[data-category="tablets"] .hero .search:focus-within {
+  border-color: #bf5af2 !important;
+  box-shadow: 0 0 0 4px rgba(191, 90, 242, 0.25), 0 0 36px rgba(191, 90, 242, 0.3);
+}
+
+body[data-category="tablets"] .hero .search input[type="search"] {
+  flex: 0 0 260px;
+  width: 260px;
+  min-width: 0;
+  padding: 10px 16px;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 999px;
+  color: #fff !important;
+  box-shadow: none !important;
+  outline: none;
+}
+
+body[data-category="tablets"] .hero .search input[type="search"]::placeholder {
+  color: #8e8e93;
+}
+
+body[data-category="tablets"] input[type="search"]::-webkit-search-cancel-button {
+  filter: invert(1);
+  cursor: pointer;
+}
+
+@media (min-width: 1100px) {
+  body[data-category="tablets"] .hero {
+    align-items: flex-start;
+    padding-left: max(24px, calc((100% - 1100px) / 2 + 24px));
+    text-align: left;
+  }
+
+  body[data-category="tablets"] .hero h1::after {
+    margin-left: 0;
+  }
+
+  body[data-category="tablets"] .hero p {
+    margin-left: 0;
+  }
+
+  body[data-category="tablets"] .hero-actions {
+    justify-content: flex-start;
+  }
+}
+
+body[data-category="tablets"] .product-grid {
+  display: block;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 64px 24px 60px;
+  counter-reset: tbser;
+}
+
+body[data-category="tablets"] .series-group {
+  margin-bottom: 72px;
+  counter-increment: tbser;
+}
+
+body[data-category="tablets"] .series-title {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+  color: #f5f5f7 !important;
+  font-size: clamp(26px, 4vw, 38px);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+
+body[data-category="tablets"] .series-title::before {
+  content: counter(tbser, decimal-leading-zero);
+  padding: 6px 12px;
+  border: 1px solid rgba(191, 90, 242, 0.55);
+  border-radius: 999px;
+  background: rgba(191, 90, 242, 0.16);
+  color: #d9a0ff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+body[data-category="tablets"] .series-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.22), transparent);
+}
+
+body[data-category="tablets"] .cards {
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 26px;
+}
+
+body[data-category="tablets"] .cards .card {
+  background: #18151f !important;
+  color: #f5f5f7 !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 26px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+  transition: transform 0.35s ease, box-shadow 0.35s ease,
+    border-color 0.35s ease, opacity 0.35s ease;
+  animation: tb-rise 0.6s var(--tb-ease) backwards;
+}
+
+body[data-category="tablets"] .cards .card:nth-child(2) { animation-delay: 0.1s; }
+body[data-category="tablets"] .cards .card:nth-child(3) { animation-delay: 0.2s; }
+body[data-category="tablets"] .cards .card:nth-child(n + 4) { animation-delay: 0.3s; }
+
+body[data-category="tablets"] .cards:hover .card:not(:hover) {
+  opacity: 0.55;
+  transform: scale(0.98);
+}
+
+body[data-category="tablets"] .cards .card:hover {
+  transform: translateY(-12px);
+  border-color: rgba(191, 90, 242, 0.85) !important;
+  box-shadow: 0 34px 60px rgba(0, 0, 0, 0.6),
+    0 0 0 3px rgba(191, 90, 242, 0.18),
+    0 0 50px rgba(191, 90, 242, 0.3);
+}
+
+body[data-category="tablets"] .cards .card-img {
+  position: relative;
+  overflow: hidden;
+  height: 260px;
+  padding: 24px;
+  background: radial-gradient(circle at 50% 30%, #ffffff 0%, #e2dcec 90%) !important;
+  color: #6e6e73;
+}
+
+body[data-category="tablets"] .cards .card-img img {
+  transition: transform 0.6s ease;
+  filter: drop-shadow(0 18px 16px rgba(0, 0, 0, 0.3));
+}
+
+body[data-category="tablets"] .cards .card:hover .card-img img {
+  transform: scale(1.12) translateY(-6px) rotate(-2deg);
+}
+
+body[data-category="tablets"] .cards .card-img::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.8) 50%, transparent 65%);
+  transform: translateX(-120%);
+  transition: transform 0.8s ease;
+  pointer-events: none;
+}
+
+body[data-category="tablets"] .cards .card:hover .card-img::after {
+  transform: translateX(120%);
+}
+
+body[data-category="tablets"] .cards .card-body {
+  padding: 22px 22px 8px;
+  background: transparent !important;
+}
+
+body[data-category="tablets"] .cards .card-name {
+  margin: 0 0 8px;
+  color: #ffffff !important;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+body[data-category="tablets"] .cards .card-variant {
+  display: inline-block;
+  margin: 0 0 14px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #d8d8de !important;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+body[data-category="tablets"] .cards .card-price {
+  margin: 0;
+  color: #d9a0ff !important;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  transition: text-shadow 0.3s ease;
+}
+
+body[data-category="tablets"] .cards .card:hover .card-price {
+  text-shadow: 0 0 18px rgba(191, 90, 242, 0.8);
+}
+
+body[data-category="tablets"] .cards .card-status {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(255, 69, 58, 0.2) !important;
+  color: #ff8a80 !important;
+  font-size: 12px;
+}
+
+body[data-category="tablets"] .cards .card-actions {
+  gap: 10px;
+  padding: 16px 22px 24px;
+  background: transparent !important;
+}
+
+body[data-category="tablets"] .cards .card-actions .btn {
+  padding: 12px 10px;
+}
+
+body[data-category="tablets"] .cards .btn.buy::after {
+  content: " \2192";
+  display: inline-block;
+  transition: transform 0.25s ease;
+}
+
+body[data-category="tablets"] .cards .btn.buy:hover:not(:disabled)::after {
+  transform: translateX(5px);
+}
+
+body[data-category="tablets"] .cards .btn.buy:disabled {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  color: #8e8e93 !important;
+  box-shadow: none;
+}
+
+body[data-category="tablets"] .cards .btn.buy:disabled::after {
+  content: "";
+}
+
+body[data-category="tablets"] .cards .btn.fav {
+  background: rgba(255, 255, 255, 0.07) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  color: #f5f5f7 !important;
+}
+
+body[data-category="tablets"] .cards .btn.fav:hover:not(:disabled) {
+  background: rgba(255, 111, 181, 0.17) !important;
+  border-color: rgba(255, 111, 181, 0.7) !important;
+  color: #ff9ccb !important;
+  transform: translateY(-3px);
+}
+
+body[data-category="tablets"] .cards .btn.fav.active {
+  background: rgba(255, 55, 95, 0.2) !important;
+  border-color: #ff375f !important;
+  color: #ff8aa0 !important;
+  box-shadow: 0 0 18px rgba(255, 55, 95, 0.3);
+  animation: tb-heart 0.45s ease;
+}
+
+body[data-category="tablets"] .empty {
+  padding: 70px 0;
+  color: #a1a1a6;
+  font-size: 18px;
+}
+
+body[data-category="tablets"] .footer {
+  position: relative;
+  margin-top: 40px;
+  padding: 56px 24px 26px;
+  background: #09070d !important;
+  border-top: 0 !important;
+  color: #8e8e93;
+}
+
+body[data-category="tablets"] .footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #ff9f0a, #ff6fb5, #bf5af2, transparent);
+}
+
+body[data-category="tablets"] .footer-inner {
+  gap: 48px;
+}
+
+body[data-category="tablets"] .footer-brand strong {
+  color: #fff !important;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  text-shadow: 0 0 24px rgba(191, 90, 242, 0.6);
+}
+
+body[data-category="tablets"] .footer-brand p {
+  color: #8e8e93;
+}
+
+body[data-category="tablets"] .footer-col h4 {
+  display: inline-block;
+  margin-bottom: 14px;
+  color: #f5f5f7 !important;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+body[data-category="tablets"] .footer-col h4::after {
+  content: "";
+  display: block;
+  width: 60%;
+  height: 2px;
+  margin-top: 6px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #bf5af2, transparent);
+}
+
+body[data-category="tablets"] .footer-col a {
+  position: relative;
+  width: fit-content;
+  color: #8e8e93 !important;
+  transition: color 0.2s ease, transform 0.25s ease;
+}
+
+body[data-category="tablets"] .footer-col a::before {
+  content: "\2192";
+  position: absolute;
+  left: -18px;
+  color: #bf5af2;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+body[data-category="tablets"] .footer-col a:hover {
+  color: #fff !important;
+  transform: translateX(18px);
+}
+
+body[data-category="tablets"] .footer-col a:hover::before {
+  opacity: 1;
+}
+
+body[data-category="tablets"] .footer-copy {
+  border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: #6e6e73;
+}
+
+@keyframes tb-rise {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes tb-float-a {
+  0%, 100% { transform: rotate(-4deg) translateY(0); }
+  50%      { transform: rotate(-3deg) translateY(-14px); }
+}
+
+@keyframes tb-float-b {
+  0%, 100% { transform: rotate(14deg) translateY(0); }
+  50%      { transform: rotate(12deg) translateY(-20px); }
+}
+
+@keyframes tb-heart {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+
+@media (max-width: 1099px) {
+  body[data-category="tablets"] .hero {
+    min-height: 0;
+    padding: 72px 20px 56px;
+  }
+
+  body[data-category="tablets"] .hero::before,
+  body[data-category="tablets"] .hero::after {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  body[data-category="tablets"] .hero .search {
+    width: 100%;
+  }
+
+  body[data-category="tablets"] .hero .search input[type="search"] {
+    flex: 1 1 auto;
+    width: auto;
+  }
+
+  body[data-category="tablets"] .cards .card-img {
+    height: 230px;
+  }
+
+  body[data-category="tablets"] .cards:hover .card:not(:hover) {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  body[data-category="tablets"] *,
+  body[data-category="tablets"] *::before,
+  body[data-category="tablets"] *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

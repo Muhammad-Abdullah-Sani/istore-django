@@ -1,0 +1,17 @@
+{% extends 'includes/base.html' %}{% load static %}{% block title %}My Orders · I Store{% endblock %}{% block extra_css %}<link rel="stylesheet" href="{% static 'css/checkout.css' %}" />{% endblock %}{% block main %}
+<main class="checkout">
+  <h1>My Orders</h1>
+  {% include 'includes/messages.html' %}
+  <section id="order-summary">
+    {% if orders %}
+    <h2>Your orders</h2>
+    {% for o in orders %}
+    <div class="order-row"><a href="{% url 'sales:order_detail' o.pk %}">Order #{{ o.pk }}</a><span>{{ o.created_at|date:"d M Y" }}</span><span class="order-status {{ o.status }}">{{ o.get_status_display }}</span><strong>Rs {{ o.total|floatformat:"0g" }}</strong></div>
+    {% endfor %}
+    {% else %}
+    <h2>No orders yet</h2>
+    <div class="order-row"><span>You have not placed any orders yet.</span><a href="{% url 'catalog:dashboard' %}">Start shopping</a></div>
+    {% endif %}
+  </section>
+</main>
+{% endblock %}

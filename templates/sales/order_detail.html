@@ -1,0 +1,24 @@
+{% extends 'includes/base.html' %}{% load static %}{% block title %}Order #{{ order.pk }} · I Store{% endblock %}{% block extra_css %}<link rel="stylesheet" href="{% static 'css/checkout.css' %}" />{% endblock %}{% block main %}
+<main class="checkout">
+  <h1>Order #{{ order.pk }}</h1>
+  {% include 'includes/messages.html' %}
+
+  <section id="order-success">
+    <h2>{% if order.status == 'pending' %}Payment pending verification{% else %}Order {{ order.get_status_display|lower }}{% endif %}</h2>
+    <p>Status: {{ order.get_status_display }} &middot; Placed on {{ order.created_at|date:"d M Y, H:i" }}</p>
+    {% if order.status == 'pending' %}<p>We will confirm your order after checking the transaction.</p>{% endif %}
+    <p>Thank you for shopping with I Store.</p>
+    <a class="btn" href="{% url 'catalog:dashboard' %}">Continue shopping</a>
+  </section>
+
+  <section id="order-summary">
+    <h2>Your order</h2>
+    {% for i in order.items.all %}
+    <p>{{ i.product.name }}{% if i.product.variant %} &middot; {{ i.product.variant }}{% endif %} &times; {{ i.quantity }} &mdash; Rs {{ i.subtotal|floatformat:"0g" }}</p>
+    {% endfor %}
+    <p>Delivery: {{ order.full_name }}, {{ order.address }}, {{ order.city }} &middot; {{ order.phone }}</p>
+    <p>Payment: {{ order.get_payment_method_display }} &middot; Transaction ID: {{ order.transaction_id }}</p>
+    <p id="order-total">Total: Rs {{ order.total|floatformat:"0g" }}</p>
+  </section>
+</main>
+{% endblock %}

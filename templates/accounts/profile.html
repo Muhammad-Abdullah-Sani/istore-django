@@ -1,0 +1,37 @@
+{% extends 'includes/base.html' %}{% load static %}{% block title %}Profile · I Store{% endblock %}{% block extra_css %}<link rel="stylesheet" href="{% static 'css/profile.css' %}" />{% endblock %}{% block main %}
+<main class="container">
+  <section class="profile-head">
+    <div class="avatar" id="avatar">{{ user.first_name|first|upper }}</div>
+    <div>
+      <h1 id="profile-name">{{ user.first_name }}</h1>
+      <p><span id="profile-email">{{ user.email }}</span> &middot; Member since <span id="profile-since">{{ user.date_joined|date:"Y-m-d" }}</span></p>
+    </div>
+  </section>
+
+  {% include 'includes/messages.html' %}
+
+  <div class="profile-grid">
+    <form class="card" method="post">
+      {% csrf_token %}
+      <h2>Update name</h2>
+      <input type="hidden" name="action" value="name" />
+      <label for="name">Name</label>
+      <input type="text" id="name" name="name" maxlength="30" value="{{ user.first_name }}" required />
+      <button type="submit" class="btn">Save name</button>
+    </form>
+    <form class="card" method="post">
+      {% csrf_token %}
+      <h2>Change password</h2>
+      <input type="hidden" name="action" value="password" />
+      <label for="current_password">Current password</label>
+      <input type="password" id="current_password" name="old_password" required />
+      <label for="new_password">New password</label>
+      <input type="password" id="new_password" name="new_password1" minlength="8" placeholder=" " required />
+      <label for="confirm_password">Confirm new password</label>
+      <input type="password" id="confirm_password" name="new_password2" required />
+      <button type="submit" class="btn">Change password</button>
+    </form>
+  </div>
+  <p class="profile-links"><a href="{% url 'sales:my_orders' %}">View my orders</a></p>
+</main>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends 'includes/base.html' %}{% block title %}{{ product.name }} · I
+Store{% endblock %}{% block content %}
+<section class="detail-layout">
+  {% if product.image %}<img
+    class="detail-image"
+    src="{{ product.image }}"
+    alt="{{ product.name }}"
+  />{% endif %}
+  <div>
+    <p>{{ product.get_category_display }}</p>
+    <h1>{{ product.name }}</h1>
+    <p>{{ product.series }} {{ product.variant }}</p>
+    <h2>Rs. {{ product.price }}</h2>
+    <p>{{ product.description }}</p>
+    <p>
+      Availability: {{ product.get_status_display }} · Stock: {{ product.stock
+      }}
+    </p>
+    {% if user.is_authenticated %}
+    <form method="post" action="{% url 'shopping:add_cart' product.pk %}">
+      {% csrf_token %}<button class="btn">Add to cart</button>
+    </form>
+    <a class="btn secondary" href="{% url 'shopping:add_favourite' product.pk %}">Add to favourites</a>
+    <a href="{% url 'sales:checkout' %}?product={{ product.pk }}">Buy now</a>
+    {% else %}
+    <a class="btn" href="{% url 'accounts:login' %}">Log in to purchase</a>
+    {% endif %}
+  </div>
+</section>
+<section>
+  <h2>Customer reviews</h2>
+  {% for r in product.reviews.all %}
+  <article class="review">
+    <strong
+      >{{ r.user.first_name|default:r.user.email }} · {{ r.rating }}/5</strong
+    >
+    <p>{{ r.comment }}</p>
+  </article>
+  {% empty %}
+  <p>No reviews yet.</p>
+  {% endfor %}{% if user.is_authenticated %}
+  <form method="post">
+    {% csrf_token %}<label>Rating</label
+    ><select name="rating">
+      {% for n in '12345' %}
+      <option value="{{ n }}">{{ n }}</option>
+      {% endfor %}</select
+    ><label>Review</label><textarea name="comment"></textarea
+    ><button class="btn">Submit review</button>
+  </form>
+  {% endif %}
+</section>
+{% endblock %}

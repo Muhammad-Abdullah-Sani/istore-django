@@ -1,0 +1,96 @@
+{% extends 'includes/base.html' %}{% load static %}{% block title %}Checkout · I Store{% endblock %}{% block extra_css %}<link rel="stylesheet" href="{% static 'css/checkout.css' %}" />{% endblock %}{% block main %}
+<main class="checkout">
+  <h1>Checkout</h1>
+  {% include 'includes/messages.html' %}
+
+  <section id="order-summary">
+    <h2>Your order</h2>
+    {% for l in lines %}
+    <p>{{ l.product.name }}{% if l.product.variant %} &middot; {{ l.product.variant }}{% endif %}{% if not direct %} &times; {{ l.quantity }}{% endif %}</p>
+    <p>Price: Rs {{ l.product.price|floatformat:"0g" }}{% if not direct %} each &mdash; Rs {{ l.subtotal|floatformat:"0g" }}{% endif %}</p>
+    {% endfor %}
+    <p id="order-total">Total: Rs {{ total|floatformat:"0g" }}</p>
+  </section>
+
+  <form id="checkout-form" method="post" data-unit="{{ unit_price }}" data-total="{{ total }}">
+    {% csrf_token %}
+    <h2>Delivery details</h2>
+
+    {% if direct %}
+    <label for="quantity">Quantity</label>
+    <input type="number" id="quantity" name="quantity" min="1" max="{{ max_qty }}" value="{{ form.quantity }}" required />
+    {% endif %}
+
+    <label for="full_name">Full name</label>
+    <input type="text" id="full_name" name="full_name" maxlength="100" value="{{ form.full_name }}" required />
+
+    <label for="phone">Phone number</label>
+    <input type="tel" id="phone" name="phone" placeholder="03XX-XXXXXXX" value="{{ form.phone }}" required />
+
+    <label for="address">Full address</label>
+    <textarea id="address" name="address" rows="3" maxlength="255" placeholder="House no, street, area (at least 10 characters)" required>{{ form.address }}</textarea>
+
+    <label for="city">City</label>
+    <input type="text" id="city" name="city" maxlength="80" value="{{ form.city }}" required />
+
+    <label for="cnic">CNIC</label>
+    <input type="text" id="cnic" name="cnic" placeholder="12345-1234567-1" maxlength="15" value="{{ form.cnic }}" required />
+
+    <h2>Payment method</h2>
+    {% for m in payment_options %}
+    <label><input type="radio" name="payment_method" value="{{ m.key }}"{% if form.payment_method == m.key %} checked{% endif %}{% if forloop.first %} required{% endif %} /> {{ m.title }}</label>
+    {% endfor %}
+
+    <div id="payment-details"{% if not form.payment_method %} hidden{% endif %}>{% for m in payment_options %}<div class="payment-card" data-method="{{ m.key }}"{% if form.payment_method != m.key %} hidden{% endif %}>
+        <h3>{{ m.title }} Payment</h3>
+        <p>Please send <strong class="pay-amount">Rs {{ total|floatformat:"0g" }}</strong> to the following account.</p>
+        <div class="payment-detail"><div class="payment-detail-info"><span class="payment-label">Account title</span><strong class="payment-value">{{ m.account_title }}</strong></div><button type="button" class="copy-btn" data-copy="{{ m.account_title }}">Copy</button></div>
+        {% if m.bank %}<div class="payment-detail"><div class="payment-detail-info"><span class="payment-label">Bank</span><strong class="payment-value">{{ m.bank }}</strong></div><button type="button" class="copy-btn" data-copy="{{ m.bank }}">Copy</button></div>{% endif %}
+        <div class="payment-detail"><div class="payment-detail-info"><span class="payment-label">Account number</span><strong class="payment-value">{{ m.number }}</strong></div><button type="button" class="copy-btn" data-copy="{{ m.number }}">Copy</button></div>
+        {% if m.iban %}<div class="payment-detail"><div class="payment-detail-info"><span class="payment-label">IBAN</span><strong class="payment-value">{{ m.iban }}</strong></div><button type="button" class="copy-btn" data-copy="{{ m.iban }}">Copy</button></div>{% endif %}
+      </div>{% endfor %}</div>
+
+    <label for="transaction_id">Transaction ID</label>
+    <input type="text" id="transaction_id" name="transaction_id" maxlength="60" placeholder="ID from your payment receipt" value="{{ form.transaction_id }}" required />
+
+    <button type="submit" class="btn" id="place-btn">Place order</button>
+  </form>
+
+  <script>
+    (function () {
+      var form = document.getElementById("checkout-form");
+      var qty = document.getElementById("quantity");
+      var unit = Number(form.dataset.unit) || 0;
+      var fixedTotal = Number(form.dataset.total) || 0;
+      var totalEl = document.getElementById("order-total");
+      var details = document.getElementById("payment-details");
+      function money(n) { return "Rs " + n.toLocaleString("en-PK"); }
+      function currentTotal() {
+        if (!qty || !unit) { return fixedTotal; }
+        var q = parseInt(qty.value, 10);
+        return unit * (q > 0 ? q : 1);
+      }
+      function refresh() {
+        var total = currentTotal();
+        var chosen = form.querySelector("input[name=payment_method]:checked");
+        totalEl.textContent = "Total: " + money(total);
+        details.hidden = !chosen;
+        details.querySelectorAll(".payment-card").forEach(function (card) {
+          card.hidden = !chosen || card.dataset.method !== chosen.value;
+        });
+        details.querySelectorAll(".pay-amount").forEach(function (el) { el.textContent = money(total); });
+      }
+      if (qty) { qty.addEventListener("input", refresh); }
+      form.addEventListener("change", refresh);
+      details.addEventListener("click", function (e) {
+        var btn = e.target.closest(".copy-btn");
+        if (!btn) { return; }
+        if (navigator.clipboard) { navigator.clipboard.writeText(btn.dataset.copy); }
+        btn.textContent = "Copied!";
+        setTimeout(function () { btn.textContent = "Copy"; }, 1500);
+      });
+      refresh();
+    })();
+  </script>
+</main>
+{% endblock %}

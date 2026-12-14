@@ -1,0 +1,28 @@
+{% extends 'includes/base.html' %}{% load static %}{% block title %}Log in · I
+Store{% endblock %}{% block extra_css %}<link
+  rel="stylesheet"
+  href="{% static 'css/login.css' %}"
+/>{% endblock %}{% block main %}
+<main class="auth-wrap">
+  <div class="auth-card">
+    <div class="auth-logo">I Store</div>
+    {% include 'includes/messages.html' %}
+    <h1>Log in</h1>
+    <p class="auth-sub">Welcome back. Sign in to browse Apple products.</p>
+    <form method="post">
+      {% csrf_token %}<label>Email</label
+      ><input type="email" name="email" required autofocus /><label
+        >Password</label
+      ><input type="password" name="password" required /><button
+        class="btn btn-block"
+      >
+        Log in
+      </button>
+    </form>
+    <p class="auth-switch">
+      New here? <a href="{% url 'accounts:signup' %}">Create an account</a>
+    </p>
+  </div>
+</main>
+{% endblock %}
+{% block nav %}{% endblock %}{% block footer %}{% endblock %}

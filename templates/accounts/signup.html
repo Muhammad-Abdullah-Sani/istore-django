@@ -1,0 +1,23 @@
+{% extends 'includes/base.html' %}{% load static %}{% block title %}Sign up · I
+Store{% endblock %}{% block extra_css %}<link
+  rel="stylesheet"
+  href="{% static 'css/signup.css' %}"
+/>{% endblock %}{% block main %}
+<main class="auth-wrap">
+  <div class="auth-card">
+    <div class="auth-logo">I Store</div>
+    {% include 'includes/messages.html' %}
+    <h1>Create account</h1>
+    <p class="auth-sub">It only takes a minute.</p>
+    <form method="post">
+      {% csrf_token %}{{ form.as_p }}<button class="btn btn-block">
+        Sign up
+      </button>
+    </form>
+    <p class="auth-switch">
+      Already have an account? <a href="{% url 'accounts:login' %}">Log in</a>
+    </p>
+  </div>
+</main>
+{% endblock %}
+{% block nav %}{% endblock %}{% block footer %}{% endblock %}

@@ -1,0 +1,50 @@
+{% extends 'includes/base.html' %}{% load static %}{% block title %}{{ category_label }} · I Store{% endblock %}{% block extra_css %}<link rel="stylesheet" href="{% static category_css %}" />{% endblock %}{% block main %}
+{% include 'includes/messages.html' %}
+<section class="hero">
+  <h1>{{ category_label }}</h1>
+  <p>{{ category_blurb }}</p>
+  <div class="hero-actions">
+    <a class="btn" id="show-btn" href="#products">Show</a>
+    <form class="search" id="search-form" method="get">
+      <input type="search" name="q" id="search-input" value="{{ query }}" placeholder="Search {{ category_label }}" />
+      <button type="submit" class="btn">Search</button>
+    </form>
+  </div>
+</section>
+<div id="products" class="product-grid">
+  {% regroup products by series as series_list %}
+  {% for group in series_list %}
+  <section class="series-group">
+    <h2 class="series-title">{{ group.grouper }}</h2>
+    <div class="cards">
+      {% for p in group.list %}
+      <article class="card" data-id="{{ p.pk }}">
+        <div class="card-img{% if not p.image %} no-img{% endif %}">{% if p.image %}<img src="{{ p.image }}" alt="{{ p.name }}" loading="lazy" referrerpolicy="no-referrer" />{% else %}No image{% endif %}</div>
+        <div class="card-body">
+          <h3 class="card-name"><a href="{% url 'catalog:detail' p.pk %}">{{ p.name }}</a></h3>
+          {% if p.variant %}<p class="card-variant">{{ p.variant }}</p>{% endif %}
+          <p class="card-price">Rs {{ p.price|floatformat:"0g" }}</p>
+          {% if p.status == 'coming_soon' %}<p class="card-status">Coming soon</p>{% elif p.stock <= 0 %}<p class="card-status">Out of stock</p>{% endif %}
+        </div>
+        <div class="card-actions">
+          {% if p.status == 'available' and p.stock > 0 %}
+          <a class="btn buy" href="{% url 'sales:checkout' %}?product={{ p.pk }}">Buy</a>
+          <a class="btn fav{% if p.pk in fav_ids %} active{% endif %}" href="{% url 'shopping:add_favourite' p.pk %}">{% if p.pk in fav_ids %}Saved{% else %}Favourite{% endif %}</a>
+          <form method="post" action="{% url 'shopping:add_cart' p.pk %}">
+            {% csrf_token %}<button type="submit" class="btn cart">+ Cart</button>
+          </form>
+          {% else %}
+          <button type="button" class="btn buy" disabled>Buy</button>
+          <a class="btn fav{% if p.pk in fav_ids %} active{% endif %}" href="{% url 'shopping:add_favourite' p.pk %}">{% if p.pk in fav_ids %}Saved{% else %}Favourite{% endif %}</a>
+          <button type="button" class="btn cart" disabled>+ Cart</button>
+          {% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+  {% empty %}
+  <p>No products found in this category.</p>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,479 @@
+/* =====================================================================
+   signup.css  ·  I Store  ·  Sign up page  ·  Pro Dark theme
+   Sirf signup page par lagta hai: body[data-page="signup"]
+   ===================================================================== */
+
+body[data-page="signup"] {
+  position: relative;
+  overflow-x: hidden;
+  background: #0b0b0f !important;
+  color: #f5f5f7;
+}
+
+body[data-page="signup"] ::selection {
+  background: #30d158;
+  color: #07110b;
+}
+
+/* =====================================================================
+   ANIMATED BACKGROUND (glowing orbs + halki grid)
+   ===================================================================== */
+
+body[data-page="signup"]::before,
+body[data-page="signup"]::after {
+  content: "";
+  position: fixed;
+  z-index: 0;
+  width: 560px;
+  height: 560px;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+body[data-page="signup"]::before {
+  top: -170px;
+  right: -140px;
+  background: radial-gradient(circle, #bf5af2, transparent 70%);
+  animation: sg-drift-a 14s ease-in-out infinite alternate;
+}
+
+body[data-page="signup"]::after {
+  left: -170px;
+  bottom: -180px;
+  background: radial-gradient(circle, #30d158, transparent 70%);
+  animation: sg-drift-b 16s ease-in-out infinite alternate;
+}
+
+body[data-page="signup"] .auth-wrap {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  padding: 24px;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* =====================================================================
+   CARD
+   ===================================================================== */
+
+body[data-page="signup"] .auth-card {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  padding: 42px 38px 32px;
+  background: rgba(22, 22, 29, 0.78) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 28px;
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.6),
+    0 0 90px rgba(48, 209, 88, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  animation: sg-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  transition: box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+/* card ke upar rang-birangi patti */
+body[data-page="signup"] .auth-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, #bf5af2, #30d158, #63e6e2, transparent);
+}
+
+/* andar kuch focus ho to card glow kare */
+body[data-page="signup"] .auth-card:focus-within {
+  border-color: rgba(48, 209, 88, 0.45);
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.6),
+    0 0 110px rgba(48, 209, 88, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* =====================================================================
+   LOGO + HEADINGS
+   ===================================================================== */
+
+body[data-page="signup"] .auth-logo {
+  margin-bottom: 16px;
+  color: #fff;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Apple logo: base.css ka mask rehne do, bas rang + glow do */
+body[data-page="signup"] .auth-logo::before {
+  width: 54px;
+  height: 54px;
+  background-color: #ffffff;
+  background-image: linear-gradient(160deg, #ffffff 20%, #b8f5c9 100%);
+  filter: drop-shadow(0 0 14px rgba(48, 209, 88, 0.85))
+    drop-shadow(0 0 34px rgba(191, 90, 242, 0.45));
+  animation: sg-float 4s ease-in-out infinite;
+}
+
+body[data-page="signup"] .auth-card h1 {
+  margin: 8px 0 8px;
+  color: #fff !important;
+  font-size: 31px;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  text-shadow: 0 0 30px rgba(48, 209, 88, 0.4);
+}
+
+body[data-page="signup"] .auth-sub {
+  margin: 0 0 22px;
+  color: #a1a1a6 !important;
+  font-size: 14px;
+}
+
+/* =====================================================================
+   FORM
+   ===================================================================== */
+
+body[data-page="signup"] label:not(.check) {
+  margin-top: 16px;
+  margin-bottom: 8px;
+  color: #d1d1d6;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: color 0.2s ease;
+}
+
+/* input focus ho to uska label hara ho jaye */
+body[data-page="signup"] label:has(+ input:focus) {
+  color: #30d158;
+}
+
+body[data-page="signup"] input:not([type="checkbox"]) {
+  width: 100%;
+  padding: 14px 18px;
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 14px;
+  color: #fff !important;
+  font-size: 15px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease,
+    background 0.25s ease, transform 0.25s ease;
+}
+
+body[data-page="signup"] input::placeholder {
+  color: #7c7c85;
+}
+
+body[data-page="signup"] input:not([type="checkbox"]):hover {
+  background: rgba(255, 255, 255, 0.09) !important;
+}
+
+body[data-page="signup"] input:not([type="checkbox"]):focus {
+  background: rgba(48, 209, 88, 0.07) !important;
+  border-color: #30d158 !important;
+  box-shadow: 0 0 0 4px rgba(48, 209, 88, 0.2),
+    0 0 30px rgba(48, 209, 88, 0.18) !important;
+  outline: none;
+  transform: translateY(-1px);
+}
+
+/* sahi bhara hua field = halka hara border */
+body[data-page="signup"] input:not([type="checkbox"]):not(:placeholder-shown):valid {
+  border-color: rgba(50, 215, 75, 0.5) !important;
+}
+
+/* email ya password ghalat ho (focus se bahar) = halka laal */
+body[data-page="signup"] input[type="email"]:not(:placeholder-shown):invalid:not(:focus),
+body[data-page="signup"] input[type="password"]:not(:placeholder-shown):invalid:not(:focus) {
+  border-color: rgba(255, 69, 58, 0.6) !important;
+}
+
+/* browser autofill ka safed background hatao */
+body[data-page="signup"] input:-webkit-autofill,
+body[data-page="signup"] input:-webkit-autofill:hover,
+body[data-page="signup"] input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #fff;
+  caret-color: #fff;
+  -webkit-box-shadow: 0 0 0 1000px #1c1c26 inset !important;
+  transition: background-color 9999s ease-in-out 0s;
+}
+
+/* ---------- Password hint (live feedback) ---------- */
+
+body[data-page="signup"] .hint {
+  display: block;
+  margin-top: 8px;
+  padding-left: 2px;
+  color: #8e8e93 !important;
+  font-size: 12px;
+  transition: color 0.25s ease;
+}
+
+body[data-page="signup"] .hint::before {
+  content: "\25CB  ";
+}
+
+/* rule poora nahi hua = amber */
+body[data-page="signup"] #password:not(:placeholder-shown):invalid + .hint {
+  color: #ffb84d !important;
+}
+
+/* rule poora ho gaya = hara + tick */
+body[data-page="signup"] #password:not(:placeholder-shown):valid + .hint {
+  color: #8ff0a4 !important;
+}
+
+body[data-page="signup"] #password:not(:placeholder-shown):valid + .hint::before {
+  content: "\2713  ";
+}
+
+/* ---------- Checkbox ---------- */
+
+body[data-page="signup"] .check {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 20px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #c7c7cc;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+body[data-page="signup"] .check:hover {
+  border-color: rgba(48, 209, 88, 0.5);
+  background: rgba(48, 209, 88, 0.07);
+}
+
+body[data-page="signup"] .check:has(input:checked) {
+  border-color: rgba(48, 209, 88, 0.6);
+  background: rgba(48, 209, 88, 0.1);
+  color: #fff;
+}
+
+body[data-page="signup"] .check input[type="checkbox"] {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: #30d158;
+  cursor: pointer;
+}
+
+/* =====================================================================
+   BUTTON
+   ===================================================================== */
+
+body[data-page="signup"] .btn,
+body[data-page="signup"] .btn-block {
+  position: relative;
+  z-index: 0;
+  overflow: hidden;
+  display: block;
+  width: 100%;
+  margin-top: 26px;
+  padding: 14px 20px;
+  background: rgba(48, 209, 88, 0.16) !important;
+  border: 1px solid rgba(48, 209, 88, 0.65) !important;
+  border-radius: 999px;
+  color: #fff !important;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow: 0 0 22px rgba(48, 209, 88, 0.25);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.25s ease,
+    background 0.25s ease, border-color 0.25s ease;
+}
+
+/* chamak: text ke peeche rahe */
+body[data-page="signup"] .btn::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: -70%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.6s ease;
+  pointer-events: none;
+}
+
+body[data-page="signup"] .btn::after {
+  content: "\2192";
+  display: inline-block;
+  margin-left: 8px;
+  transition: transform 0.25s ease;
+}
+
+body[data-page="signup"] .btn:hover {
+  background: linear-gradient(135deg, #1fa843, #30d158) !important;
+  border-color: #30d158 !important;
+  transform: translateY(-3px);
+  box-shadow: 0 14px 32px rgba(31, 168, 67, 0.55);
+}
+
+body[data-page="signup"] .btn:hover::before {
+  left: 130%;
+}
+
+body[data-page="signup"] .btn:hover::after {
+  transform: translateX(6px);
+}
+
+body[data-page="signup"] .btn:active {
+  transform: scale(0.97);
+}
+
+/* =====================================================================
+   MESSAGES (error / success)
+   ===================================================================== */
+
+body[data-page="signup"] #messages p.error,
+body[data-page="signup"] #messages p.success {
+  margin: 0 0 8px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  font-size: 14px;
+}
+
+body[data-page="signup"] #messages p.error {
+  background: rgba(255, 69, 58, 0.14) !important;
+  border: 1px solid rgba(255, 69, 58, 0.5);
+  color: #ff8a80 !important;
+  animation: sg-shake 0.5s ease;
+}
+
+body[data-page="signup"] #messages p.success {
+  background: rgba(50, 215, 75, 0.14) !important;
+  border: 1px solid rgba(50, 215, 75, 0.5);
+  color: #8ff0a4 !important;
+  animation: sg-rise 0.5s ease;
+}
+
+/* =====================================================================
+   SWITCH LINK
+   ===================================================================== */
+
+body[data-page="signup"] .auth-switch {
+  margin: 24px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  color: #8e8e93 !important;
+  font-size: 14px;
+  text-align: center;
+}
+
+body[data-page="signup"] .auth-switch a {
+  position: relative;
+  color: #30d158;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s ease, text-shadow 0.2s ease;
+}
+
+body[data-page="signup"] .auth-switch a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #30d158, #63e6e2);
+  transition: width 0.3s ease;
+}
+
+body[data-page="signup"] .auth-switch a:hover {
+  color: #7ff0a0;
+  text-shadow: 0 0 14px rgba(48, 209, 88, 0.6);
+}
+
+body[data-page="signup"] .auth-switch a:hover::after {
+  width: 100%;
+}
+
+body[data-page="signup"] a:focus-visible,
+body[data-page="signup"] button:focus-visible {
+  outline: 2px solid #30d158;
+  outline-offset: 3px;
+}
+
+/* =====================================================================
+   ANIMATIONS
+   ===================================================================== */
+
+@keyframes sg-rise {
+  from { opacity: 0; transform: translateY(30px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes sg-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+
+@keyframes sg-drift-a {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(-120px, 90px) scale(1.2); }
+}
+
+@keyframes sg-drift-b {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(120px, -80px) scale(1.15); }
+}
+
+@keyframes sg-shake {
+  0%, 100% { transform: translateX(0); }
+  20%      { transform: translateX(-6px); }
+  40%      { transform: translateX(6px); }
+  60%      { transform: translateX(-4px); }
+  80%      { transform: translateX(4px); }
+}
+
+/* =====================================================================
+   RESPONSIVE
+   ===================================================================== */
+
+@media (max-width: 480px) {
+  body[data-page="signup"] .auth-card {
+    padding: 32px 20px 24px;
+    border-radius: 22px;
+  }
+
+  body[data-page="signup"] .auth-card h1 {
+    font-size: 26px;
+  }
+
+  body[data-page="signup"]::before,
+  body[data-page="signup"]::after {
+    width: 360px;
+    height: 360px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-page="signup"] *,
+  body[data-page="signup"] *::before,
+  body[data-page="signup"] *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

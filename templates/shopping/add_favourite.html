@@ -1,0 +1,41 @@
+{% extends 'includes/base.html' %}
+{% load static %}
+{% block title %}Add to Favourite · I Store{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/favourite.css' %}">{% endblock %}
+{% block main %}
+<main class="favourite-page">
+  <div class="favourite-heading">
+    <p class="eyebrow">YOUR COLLECTION</p>
+    <h1>Add to Favourite</h1>
+    <p>Save this product with your personal details.</p>
+  </div>
+  {% include 'includes/messages.html' %}
+  <section class="favourite-product" id="favourite-product">
+    {% if product.image %}<img src="{{ product.image }}" alt="{{ product.name }}" loading="lazy">{% endif %}
+    <div>
+      <p>{{ product.get_category_display }} · {{ product.series }}</p>
+      <h2>{{ product.name }}</h2>
+      {% if product.variant %}<p>{{ product.variant }}</p>{% endif %}
+      <p class="price">Rs. {{ product.price|floatformat:"0g" }}</p>
+    </div>
+  </section>
+  <form id="favourite-form" method="post">
+    {% csrf_token %}
+    <h2>Your Favourite Details</h2>
+    <label for="description">Description</label>
+    <textarea id="description" name="description" maxlength="1000" placeholder="Write something about this product..." rows="3" required>{{ form.description }}</textarea>
+    <label for="reason">Why do you like this product?</label>
+    <input id="reason" name="reason" maxlength="255" value="{{ form.reason }}" placeholder="e.g. Excellent camera and performance" required>
+    <label for="priority">Priority</label>
+    <select id="priority" name="priority" required>
+      <option value="Low"{% if form.priority == 'Low' %} selected{% endif %}>Low</option>
+      <option value="Medium"{% if form.priority == 'Medium' %} selected{% endif %}>Medium</option>
+      <option value="High"{% if form.priority == 'High' %} selected{% endif %}>High</option>
+    </select>
+    <label for="notes">Personal Notes</label>
+    <textarea id="notes" name="notes" maxlength="1000" placeholder="Any additional notes (optional)" rows="3">{{ form.notes }}</textarea>
+    <button class="btn btn-block" id="save-favourite" type="submit">Save to Favourite</button>
+    <a class="cancel-link" href="{% url 'catalog:products' product.category %}">Continue Shopping</a>
+  </form>
+</main>
+{% endblock %}

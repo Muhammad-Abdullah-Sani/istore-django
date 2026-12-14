@@ -1,0 +1,170 @@
+{% extends 'includes/base.html' %}{% load static %}{% block title %}Admin · I
+Store{% endblock %}{% block extra_css %}<link
+  rel="stylesheet"
+  href="{% static 'css/admin.css' %}"
+/>{% endblock %}{% block main %}
+<main class="container">
+{% include 'includes/messages.html' %}
+<section class="admin-head">
+  <p class="eyebrow">ADMIN PANEL</p>
+  <h1>Store overview</h1>
+</section>
+<section class="stats">
+  <div class="stat">
+    <span class="stat-num">{{ user_count }}</span
+    ><span class="stat-label">Accounts</span>
+  </div>
+  <div class="stat">
+    <span class="stat-num">{{ product_count }}</span
+    ><span class="stat-label">Products</span>
+  </div>
+  <div class="stat">
+    <span class="stat-num">{{ order_count }}</span
+    ><span class="stat-label">Orders</span>
+  </div>
+  <div class="stat">
+    <span class="stat-num">{{ admin_count }}</span
+    ><span class="stat-label">Staff admins</span>
+  </div>
+</section>
+<section>
+  <h2>Add / Update product</h2>
+  <form
+    class="add-form"
+    method="post"
+    action="{% url 'catalog:product_save' %}"
+  >
+    {% csrf_token %}<input
+      name="product_id"
+      placeholder="Product ID (leave blank to add)"
+    /><select name="category">
+      {% for key,label in categories %}
+      <option value="{{ key }}">{{ label }}</option>
+      {% endfor %}</select
+    ><input name="series" placeholder="Series" required /><input
+      name="name"
+      placeholder="Product name"
+      required
+    /><input name="variant" placeholder="Variant" /><textarea
+      name="description"
+      placeholder="Description"
+    ></textarea
+    ><input name="image" placeholder="Image URL" /><input
+      type="number"
+      name="price"
+      min="0"
+      placeholder="Price"
+      required
+    /><input
+      type="number"
+      name="stock"
+      min="0"
+      placeholder="Stock"
+      required
+    /><select name="status">
+      <option value="available">Available</option>
+      <option value="coming_soon">Coming soon</option></select
+    ><button class="btn">Save product</button>
+  </form>
+</section>
+<section>
+  <h2>Products</h2>
+  <div class="table-wrap">
+    <table>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Category</th>
+        <th>Price</th>
+        <th>Stock</th>
+        <th>Delete</th>
+      </tr>
+      {% for p in products %}
+      <tr>
+        <td>{{ p.id }}</td>
+        <td>{{ p.name }}</td>
+        <td>{{ p.get_category_display }}</td>
+        <td>{{ p.price }}</td>
+        <td>{{ p.stock }}</td>
+        <td>
+          <form method="post" action="{% url 'catalog:product_delete' p.pk %}">
+            {% csrf_token %}<button
+              class="btn danger"
+              onclick="return confirm('Delete this product?');"
+            >
+              Delete
+            </button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+</section>
+<section>
+  <h2>Orders</h2>
+  <div class="table-wrap">
+    <table>
+      <tr>
+        <th>Order</th>
+        <th>Customer</th>
+        <th>Total</th>
+        <th>Status</th>
+        <th>Update</th>
+      </tr>
+      {% for o in orders %}
+      <tr>
+        <td>#{{ o.id }}</td>
+        <td>{{ o.full_name }}</td>
+        <td>{{ o.total }}</td>
+        <td>{{ o.get_status_display }}</td>
+        <td>
+          <form method="post" action="{% url 'sales:admin_status' o.pk %}">
+            {% csrf_token %}<select name="status">
+              {% for key,label in order_statuses %}
+            <option value="{{ key }}" {% if o.status == key %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}</select
+            ><button class="btn">Update</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+</section>
+<section>
+  <h2>Users</h2>
+  <div class="table-wrap">
+    <table>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Joined</th>
+        <th>Role</th>
+        <th>Action</th>
+      </tr>
+      {% for u in users %}
+      <tr>
+        <td>{{ u.first_name }}</td>
+        <td>{{ u.email }}</td>
+        <td>{{ u.date_joined|date:'d M Y' }}</td>
+        <td>{% if u.is_superuser %}Superuser{% else %}User{% endif %}</td>
+        <td>
+          {% if not u.is_superuser and u.pk != user.pk %}
+          <form method="post" action="{% url 'catalog:user_delete' u.pk %}">
+            {% csrf_token %}<button
+              class="btn danger"
+              onclick="return confirm('Delete this user account?');"
+            >
+              Delete account
+            </button>
+          </form>
+          {% else %}Protected{% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+</section>
+</main>
+{% endblock %}

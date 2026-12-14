@@ -1,0 +1,83 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}I Store{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/base.css' %}">
+  <link rel="stylesheet" href="{% static 'css/django-overrides.css' %}">
+  {% block extra_css %}{% endblock %}
+  <script src="{% static 'js/app.js' %}" defer></script>
+</head>
+<body data-page="{{ page_name }}"{% if page_category %} data-category="{{ page_category }}"{% endif %}>
+  {% block nav %}
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="{% url 'catalog:dashboard' %}">I Store</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="{% url 'catalog:dashboard' %}"{% if page_name == 'dashboard' %} class="active"{% endif %}>Home</a>
+        <a href="{% url 'catalog:products' 'iphone' %}"{% if page_category == 'iphone' %} class="active"{% endif %}>iPhone</a>
+        <a href="{% url 'catalog:products' 'macbook' %}"{% if page_category == 'macbook' %} class="active"{% endif %}>MacBook</a>
+        <a href="{% url 'catalog:products' 'tablets' %}"{% if page_category == 'tablets' %} class="active"{% endif %}>Tablets</a>
+        <a href="{% url 'catalog:products' 'earbuds' %}"{% if page_category == 'earbuds' %} class="active"{% endif %}>Earbuds</a>
+        <a href="{% url 'catalog:products' 'chargers' %}"{% if page_category == 'chargers' %} class="active"{% endif %}>Chargers</a>
+        {% if user.is_authenticated %}
+        <a href="{% url 'shopping:wishlist' %}"{% if page_name == 'favourites' or page_name == 'add-favourite' %} class="active favourite-link"{% endif %}>Favourites</a>
+        {% endif %}
+        {% if is_store_admin %}<a href="{% url 'catalog:admin' %}" class="admin-link{% if page_name == 'admin' %} active{% endif %}">Admin</a>{% endif %}
+      </nav>
+      <div class="nav-user">
+        {% if user.is_authenticated %}
+          <a href="{% url 'accounts:profile' %}" id="nav-name"{% if page_name == 'profile' %} class="active"{% endif %}>{{ user.first_name|default:user.email }}</a>
+          <a href="{% url 'shopping:cart' %}">Cart ({{ cart_count }})</a>
+          <form method="post" action="{% url 'accounts:logout' %}">
+            {% csrf_token %}<button class="logout" type="submit">Log out</button>
+          </form>
+        {% else %}
+          <a href="{% url 'accounts:login' %}">Log in</a>
+          <a href="{% url 'accounts:signup' %}">Sign up</a>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+  {% endblock %}
+
+  {% block main %}
+  <main class="container">
+    {% include 'includes/messages.html' %}
+    {% block content %}{% endblock %}
+  </main>
+  {% endblock %}
+
+  {% block footer %}
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <strong>I Store</strong>
+        <p>Apple products, all in one place.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <a href="{% url 'catalog:products' 'iphone' %}">iPhone</a>
+        <a href="{% url 'catalog:products' 'macbook' %}">MacBook</a>
+        <a href="{% url 'catalog:products' 'tablets' %}">Tablets</a>
+        <a href="{% url 'catalog:products' 'earbuds' %}">Earbuds</a>
+        <a href="{% url 'catalog:products' 'chargers' %}">Chargers</a>
+      </div>
+      <div class="footer-col">
+        <h4>Account</h4>
+        <a href="{% url 'catalog:dashboard' %}">Dashboard</a>
+        {% if user.is_authenticated %}
+          <a href="{% url 'accounts:profile' %}">Profile</a>
+          <a href="{% url 'shopping:cart' %}">Cart</a>
+          <a href="{% url 'sales:my_orders' %}">My orders</a>
+        {% else %}
+          <a href="{% url 'accounts:login' %}">Log in</a>
+        {% endif %}
+      </div>
+    </div>
+    <p class="footer-copy">&copy; {% now "Y" %} I Store. All rights reserved.</p>
+  </footer>
+  {% endblock %}
+</body>
+</html>

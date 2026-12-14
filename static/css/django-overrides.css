@@ -1,0 +1,103 @@
+
+/* Small Django-specific adaptations. The PHP page-level layouts are retained;
+   Django supplies server-rendered forms, links and product cards. */
+body{margin:0}
+
+/* messages */
+.messages{margin:16px 0}
+.message{padding:12px 16px;border-radius:10px;margin:8px 0;background:rgba(0,113,227,.14);border:1px solid rgba(0,113,227,.35)}
+.message.error{background:rgba(220,53,69,.14);border-color:rgba(220,53,69,.45)}
+.message.success{background:rgba(40,167,69,.14);border-color:rgba(40,167,69,.45)}
+
+/* generic cards / grid (dashboard, wishlist, detail wagaira) */
+.product-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
+.product-card,.card.plain,.order-card,.review{padding:18px;border:1px solid rgba(128,128,128,.35);border-radius:14px;margin:14px 0}
+.product-card img{width:100%;height:190px;object-fit:contain}
+.detail-layout{display:grid;grid-template-columns:minmax(220px,1fr) 1fr;gap:32px;align-items:start}
+.detail-image{width:100%;max-height:440px;object-fit:contain}
+.cart-row{display:flex;align-items:center;gap:22px;padding:18px;border-bottom:1px solid rgba(128,128,128,.3)}
+.cart-row img{width:110px;height:100px;object-fit:contain}
+.cart-row>strong{margin-left:auto}
+.table-wrap{overflow-x:auto;margin:18px 0}
+table{border-collapse:collapse;width:100%}
+th,td{padding:10px;border-bottom:1px solid rgba(128,128,128,.3);text-align:left}
+.table-wrap form{display:flex;gap:8px;align-items:center}
+.table-wrap select{max-width:140px}
+.danger{background:#c62828!important;color:#fff!important}
+.secondary{margin-top:8px}
+
+/* navbar: logout button aur cart link */
+.nav-user form{display:inline}
+.nav-user form button{background:none;border:0;cursor:pointer;font:inherit}
+.nav-user a{white-space:nowrap}
+
+/* category cards: naam link ho to rang na badle */
+.card-name a{color:inherit;text-decoration:none}
+.card-actions form{display:contents}
+.card-actions a.btn{text-decoration:none;text-align:center}
+
+@media(max-width:700px){
+  .detail-layout{grid-template-columns:1fr}
+  .nav-inner{flex-wrap:wrap}
+  .nav-links{flex-wrap:wrap}
+  .cart-row{align-items:flex-start;flex-wrap:wrap}
+}
+
+/* dark pages par navbar ke baqi links (Cart wagaira) nazar aayen */
+body[data-category] .nav-user a:not(#nav-name),
+body[data-page="dashboard"] .nav-user a:not(#nav-name),
+body[data-page="admin"] .nav-user a:not(#nav-name),
+body[data-page="profile"] .nav-user a:not(#nav-name),
+body[data-page="checkout"] .nav-user a:not(#nav-name),
+body[data-page="favourites"] .nav-user a:not(#nav-name),
+body[data-page="add-favourite"] .nav-user a:not(#nav-name){color:#a1a1a6}
+body[data-category] .nav-user a:not(#nav-name):hover,
+body[data-page="dashboard"] .nav-user a:not(#nav-name):hover,
+body[data-page="admin"] .nav-user a:not(#nav-name):hover,
+body[data-page="profile"] .nav-user a:not(#nav-name):hover,
+body[data-page="checkout"] .nav-user a:not(#nav-name):hover,
+body[data-page="favourites"] .nav-user a:not(#nav-name):hover,
+body[data-page="add-favourite"] .nav-user a:not(#nav-name):hover{color:#fff}
+
+/* favourites page: Edit / Remove buttons */
+.favourite-actions{display:flex;gap:10px;margin:16px 20px 22px;flex-wrap:wrap;position:relative;z-index:2}
+.favourite-actions form{display:contents}
+.fav-edit,.fav-remove{padding:8px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#f5f5f7;font:inherit;font-size:14px;cursor:pointer;text-decoration:none;transition:background .2s,border-color .2s}
+.fav-edit:hover{background:rgba(255,255,255,.14)}
+.fav-remove{color:#ff8a8a;border-color:rgba(255,107,107,.5)}
+.fav-remove:hover{background:rgba(255,107,107,.15)}
+.profile-links{margin-top:24px}
+.profile-links a{color:#6ea8ff}
+
+/* category cards: 3 buttons (Buy, Favourite, Cart) tang na hon, dusri line me aa jayen */
+body[data-category] .cards .card-actions{flex-wrap:wrap}
+body[data-category] .cards .card-actions .btn{flex:1 1 calc(50% - 5px);white-space:nowrap;min-width:0}
+
+/* dark pages par hero poori width le, black patti na aaye */
+body[data-category] .page-wrap,
+body[data-page="dashboard"] .page-wrap,
+body[data-page="admin"] .page-wrap,
+body[data-page="profile"] .page-wrap,
+body[data-page="checkout"] .page-wrap,
+body[data-page="favourites"] .page-wrap,
+body[data-page="add-favourite"] .page-wrap{
+  max-width:none;
+  margin:0;
+  padding:0;
+}
+
+/* hidden attribute hamesha chale (page CSS ke display ko override kare) */
+[hidden]{display:none!important}
+
+/* My Orders list */
+.order-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.order-row:last-child{border-bottom:0}
+.order-row a{color:#6ea8ff;font-weight:600;text-decoration:none}
+.order-row strong{margin-left:auto;color:#ffc857}
+.order-status{padding:3px 12px;border-radius:999px;font-size:12px;font-weight:700;text-transform:uppercase;background:rgba(255,200,87,.15);color:#ffc857}
+.order-status.confirmed,.order-status.shipped{background:rgba(41,151,255,.15);color:#6ea8ff}
+.order-status.delivered{background:rgba(48,209,88,.15);color:#30d158}
+.order-status.cancelled{background:rgba(255,69,58,.15);color:#ff6b6b}
+
+/* checkout: headings ke gol badge me 1, 2 aaye (original CSS counter barhata nahi tha) */
+body[data-page="checkout"] #checkout-form h2{counter-increment:costep}

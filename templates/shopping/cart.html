@@ -1,0 +1,43 @@
+{% extends 'includes/base.html' %}{% load static %}{% block title %}Shopping Cart · I Store{% endblock %}{% block extra_css %}<link rel="stylesheet" href="{% static 'css/checkout.css' %}" /><link rel="stylesheet" href="{% static 'css/cart.css' %}" />{% endblock %}{% block main %}
+<main class="checkout cart-page">
+  <h1>Shopping cart</h1>
+  {% include 'includes/messages.html' %}
+
+  {% if items %}
+  <div class="cart-layout">
+    <section class="cart-list">
+      {% for i in items %}
+      <article class="cart-item">
+        <a class="cart-thumb" href="{% url 'catalog:detail' i.product.pk %}">{% if i.product.image %}<img src="{{ i.product.image }}" alt="{{ i.product.name }}" loading="lazy" referrerpolicy="no-referrer" />{% else %}<span>No image</span>{% endif %}</a>
+        <div class="cart-info">
+          <h3><a href="{% url 'catalog:detail' i.product.pk %}">{{ i.product.name }}</a></h3>
+          {% if i.product.variant %}<p class="cart-variant">{{ i.product.variant }}</p>{% endif %}
+          <p class="cart-price">Rs {{ i.product.price|floatformat:"0g" }} each</p>
+          {% if i.product.status != 'available' or i.product.stock <= 0 %}<p class="cart-warn">This product is currently unavailable.</p>{% elif i.quantity > i.product.stock %}<p class="cart-warn">Only {{ i.product.stock }} left in stock. Please lower the quantity.</p>{% endif %}
+          <div class="cart-controls">
+            <form method="post" action="{% url 'shopping:update_cart' i.pk %}">{% csrf_token %}<input type="number" name="quantity" min="1" max="{{ i.product.stock }}" value="{{ i.quantity }}" aria-label="Quantity" /><button type="submit" class="cart-update">Update</button></form>
+            <form method="post" action="{% url 'shopping:remove_cart' i.pk %}">{% csrf_token %}<button type="submit" class="cart-remove">Remove</button></form>
+          </div>
+        </div>
+        <strong class="cart-subtotal">Rs {{ i.subtotal|floatformat:"0g" }}</strong>
+      </article>
+      {% endfor %}
+    </section>
+
+    <aside class="cart-summary">
+      <h2>Order summary</h2>
+      <div class="cart-line"><span>Items</span><span>{{ items|length }}</span></div>
+      <div class="cart-line cart-total"><span>Total</span><strong>Rs {{ total|floatformat:"0g" }}</strong></div>
+      <a class="btn" href="{% url 'sales:checkout' %}">Proceed to checkout</a>
+      <a class="cart-continue" href="{% url 'catalog:dashboard' %}">Continue shopping</a>
+    </aside>
+  </div>
+  {% else %}
+  <section class="cart-empty">
+    <h2>Your cart is empty</h2>
+    <p>Add a product to see it here.</p>
+    <a class="btn" href="{% url 'catalog:dashboard' %}">Start shopping</a>
+  </section>
+  {% endif %}
+</main>
+{% endblock %}

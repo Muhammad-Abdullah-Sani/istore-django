@@ -1,0 +1,14 @@
+venv/
+__pycache__/
+*.py[cod]
+db.sqlite3
+media/
+.env
+
+venv/
+.venv/
+*venv*/
+.env*
+__pycache__/
+db.sqlite3
+istore_full_backup.sql

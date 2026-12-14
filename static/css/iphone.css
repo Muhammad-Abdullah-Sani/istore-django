@@ -1,0 +1,692 @@
+body[data-category="iphone"] {
+  --ip-blue: #2997ff;
+  --ip-blue-2: #0a84ff;
+  --ip-purple: #bf5af2;
+  --ip-pink: #ff375f;
+  --ip-soft: #a1a1a6;
+  --ip-line: rgba(255, 255, 255, 0.1);
+  background: #0b0b0f !important;
+  color: #f5f5f7;
+  overflow-x: clip;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body[data-category="iphone"] .page-wrap {
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+body[data-category="iphone"] ::selection {
+  background: #2997ff;
+  color: #fff;
+}
+
+body[data-category="iphone"] a:focus-visible,
+body[data-category="iphone"] button:focus-visible {
+  outline: 2px solid #2997ff;
+  outline-offset: 3px;
+}
+
+body[data-category="iphone"] .nav {
+  background: rgba(11, 11, 15, 0.75) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+}
+
+body[data-category="iphone"] .brand {
+  color: #fff !important;
+  transition: transform 0.25s ease, text-shadow 0.25s ease;
+}
+
+body[data-category="iphone"] .brand:hover {
+  transform: scale(1.05);
+  text-shadow: 0 0 18px rgba(41, 151, 255, 0.7);
+}
+
+body[data-category="iphone"] .nav-links a {
+  position: relative;
+  color: #a1a1a6 !important;
+  transition: color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+body[data-category="iphone"] .nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 2px;
+  width: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #2997ff, #bf5af2);
+  transform: translateX(-50%);
+  transition: width 0.3s ease;
+}
+
+body[data-category="iphone"] .nav-links a:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #fff !important;
+  transform: translateY(-1px);
+}
+
+body[data-category="iphone"] .nav-links a:hover::after {
+  width: 55%;
+}
+
+body[data-category="iphone"] .nav-links a.active {
+  background: rgba(41, 151, 255, 0.16) !important;
+  color: #fff !important;
+  box-shadow: inset 0 0 0 1px rgba(41, 151, 255, 0.45),
+    0 0 20px rgba(41, 151, 255, 0.25);
+}
+
+body[data-category="iphone"] .nav-links a.active::after {
+  width: 0;
+}
+
+body[data-category="iphone"] .nav-links a.admin-link {
+  color: #e9c9ff !important;
+  box-shadow: inset 0 0 0 1px rgba(191, 90, 242, 0.45);
+}
+
+body[data-category="iphone"] .nav-user a#nav-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #f5f5f7 !important;
+}
+
+body[data-category="iphone"] .nav-user a#nav-name::before {
+  content: "";
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2997ff, #bf5af2);
+  box-shadow: 0 0 12px rgba(41, 151, 255, 0.6);
+}
+
+body[data-category="iphone"] .nav-user a#nav-name:hover {
+  color: #2997ff !important;
+}
+
+body[data-category="iphone"] .nav-user .logout {
+  padding: 6px 16px;
+  border: 1px solid rgba(255, 107, 107, 0.5);
+  border-radius: 999px;
+  color: #ff7b72 !important;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+body[data-category="iphone"] .nav-user .logout:hover {
+  background: #ff453a;
+  color: #fff !important;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(255, 69, 58, 0.4);
+}
+
+body[data-category="iphone"] .hero {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100vw;
+  max-width: none;
+  margin: 0 0 0 calc(50% - 50vw);
+  min-height: 600px;
+  padding: 90px 24px 80px;
+  color: #f5f5f7;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background-color: #0b0b0f !important;
+  background-image:
+    radial-gradient(55% 70% at 15% 0%, rgba(41, 151, 255, 0.4), transparent 62%),
+    radial-gradient(50% 70% at 90% 15%, rgba(191, 90, 242, 0.3), transparent 62%),
+    radial-gradient(60% 60% at 50% 120%, rgba(255, 55, 95, 0.16), transparent 60%),
+    linear-gradient(180deg, #0b0b0f, #14141b) !important;
+}
+
+body[data-category="iphone"] .hero > * {
+  position: relative;
+  z-index: 2;
+  animation: ip-rise 0.8s ease backwards;
+}
+
+body[data-category="iphone"] .hero h1 {
+  margin: 0 0 16px;
+  color: #ffffff !important;
+  font-size: clamp(48px, 8vw, 88px);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+  text-shadow: 0 0 40px rgba(41, 151, 255, 0.5);
+}
+
+body[data-category="iphone"] .hero h1::after {
+  content: "";
+  display: block;
+  width: 90px;
+  height: 5px;
+  margin: 16px auto 0;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #2997ff, #bf5af2, #ff375f);
+}
+
+body[data-category="iphone"] .hero p {
+  max-width: 520px;
+  margin: 0 auto 28px;
+  color: #b0b0b8 !important;
+  font-size: clamp(16px, 2.2vw, 20px);
+  animation-delay: 0.12s;
+}
+
+body[data-category="iphone"] .hero-actions {
+  max-width: 560px;
+  gap: 14px;
+  animation-delay: 0.24s;
+}
+
+body[data-category="iphone"] .hero::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: calc(50% - 250px);
+  right: 7%;
+  width: 250px;
+  height: 500px;
+  border: 8px solid #a9a6a0;
+  border-radius: 46px;
+  background-image:
+    linear-gradient(115deg, rgba(255, 255, 255, 0.28), transparent 40%),
+    linear-gradient(160deg, #0a84ff 0%, #bf5af2 55%, #ff375f 100%);
+  box-shadow:
+    inset 0 0 0 3px #1b1b20,
+    0 40px 80px rgba(0, 0, 0, 0.6),
+    0 0 110px rgba(41, 151, 255, 0.35);
+  animation: ip-float 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+body[data-category="iphone"] .hero::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: calc(50% - 230px);
+  right: calc(7% + 83px);
+  width: 84px;
+  height: 24px;
+  border-radius: 20px;
+  background: #000;
+  animation: ip-float 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+body[data-category="iphone"] .btn {
+  position: relative;
+  overflow: hidden;
+  font-weight: 600;
+  transition: transform 0.2s ease, box-shadow 0.25s ease, background 0.2s ease,
+    color 0.2s ease, border-color 0.2s ease;
+}
+
+body[data-category="iphone"] .btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -70%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.6s ease;
+  pointer-events: none;
+}
+
+body[data-category="iphone"] .btn:hover:not(:disabled)::before {
+  left: 130%;
+}
+
+body[data-category="iphone"] .btn:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+body[data-category="iphone"] .hero .btn,
+body[data-category="iphone"] .cards .btn.buy {
+  background: rgba(41, 151, 255, 0.18) !important;
+  color: #fff !important;
+  border: 1px solid rgba(41, 151, 255, 0.6) !important;
+  box-shadow: 0 0 18px rgba(41, 151, 255, 0.25);
+}
+
+body[data-category="iphone"] .hero .btn:hover:not(:disabled),
+body[data-category="iphone"] .cards .btn.buy:hover:not(:disabled) {
+  background: linear-gradient(135deg, #0a84ff, #2997ff) !important;
+  border-color: #2997ff !important;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(10, 132, 255, 0.55);
+}
+
+body[data-category="iphone"] .hero .btn {
+  padding: 12px 28px;
+  font-size: 15px;
+}
+
+body[data-category="iphone"] .hero .search {
+  flex-wrap: nowrap;
+  gap: 6px;
+  margin: 0;
+  padding: 6px;
+  background: rgba(255, 255, 255, 0.07) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  border-radius: 999px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+body[data-category="iphone"] .hero .search:hover {
+  background: rgba(255, 255, 255, 0.11) !important;
+}
+
+body[data-category="iphone"] .hero .search:focus-within {
+  border-color: #2997ff !important;
+  box-shadow: 0 0 0 4px rgba(41, 151, 255, 0.25), 0 0 36px rgba(41, 151, 255, 0.3);
+}
+
+body[data-category="iphone"] .hero .search input[type="search"] {
+  flex: 0 0 260px;
+  min-width: 0;
+  width: 260px;
+  padding: 10px 16px;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 999px;
+  color: #fff !important;
+  box-shadow: none !important;
+  outline: none;
+}
+
+body[data-category="iphone"] .hero .search input[type="search"]::placeholder {
+  color: #8e8e93;
+}
+
+body[data-category="iphone"] input[type="search"]::-webkit-search-cancel-button {
+  filter: invert(1);
+  cursor: pointer;
+}
+
+@media (min-width: 1000px) {
+  body[data-category="iphone"] .hero {
+    align-items: flex-start;
+    padding-left: max(24px, calc((100% - 1100px) / 2 + 24px));
+    text-align: left;
+  }
+
+  body[data-category="iphone"] .hero h1::after {
+    margin-left: 0;
+  }
+
+  body[data-category="iphone"] .hero p {
+    margin-left: 0;
+  }
+
+  body[data-category="iphone"] .hero-actions {
+    justify-content: flex-start;
+  }
+}
+
+body[data-category="iphone"] .product-grid {
+  display: block;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 64px 24px 60px;
+  counter-reset: ipser;
+}
+
+body[data-category="iphone"] .series-group {
+  margin-bottom: 72px;
+  counter-increment: ipser;
+}
+
+body[data-category="iphone"] .series-title {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+  color: #f5f5f7 !important;
+  font-size: clamp(28px, 4.5vw, 40px);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+
+body[data-category="iphone"] .series-title::before {
+  content: counter(ipser, decimal-leading-zero);
+  padding: 6px 12px;
+  border: 1px solid rgba(41, 151, 255, 0.5);
+  border-radius: 999px;
+  background: rgba(41, 151, 255, 0.16);
+  color: #2997ff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+body[data-category="iphone"] .series-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.22), transparent);
+}
+
+body[data-category="iphone"] .cards {
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 26px;
+}
+
+body[data-category="iphone"] .cards .card {
+  background: #17171d !important;
+  color: #f5f5f7 !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 26px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+  transition: transform 0.35s ease, box-shadow 0.35s ease,
+    border-color 0.35s ease, opacity 0.35s ease;
+  animation: ip-rise 0.6s ease backwards;
+}
+
+body[data-category="iphone"] .cards .card:nth-child(2) { animation-delay: 0.1s; }
+body[data-category="iphone"] .cards .card:nth-child(3) { animation-delay: 0.2s; }
+body[data-category="iphone"] .cards .card:nth-child(n + 4) { animation-delay: 0.3s; }
+
+body[data-category="iphone"] .cards:hover .card:not(:hover) {
+  opacity: 0.55;
+  transform: scale(0.98);
+}
+
+body[data-category="iphone"] .cards .card:hover {
+  transform: translateY(-12px);
+  border-color: rgba(41, 151, 255, 0.8) !important;
+  box-shadow: 0 34px 60px rgba(0, 0, 0, 0.6),
+    0 0 0 3px rgba(41, 151, 255, 0.18),
+    0 0 50px rgba(41, 151, 255, 0.28);
+}
+
+body[data-category="iphone"] .cards .card-img {
+  position: relative;
+  overflow: hidden;
+  height: 260px;
+  padding: 24px;
+  background: radial-gradient(circle at 50% 30%, #ffffff 0%, #dcdce4 90%) !important;
+  color: #6e6e73;
+}
+
+body[data-category="iphone"] .cards .card-img img {
+  transition: transform 0.6s ease;
+  filter: drop-shadow(0 18px 16px rgba(0, 0, 0, 0.3));
+}
+
+body[data-category="iphone"] .cards .card:hover .card-img img {
+  transform: scale(1.14) translateY(-6px);
+}
+
+body[data-category="iphone"] .cards .card-img::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.8) 50%, transparent 65%);
+  transform: translateX(-120%);
+  transition: transform 0.8s ease;
+  pointer-events: none;
+}
+
+body[data-category="iphone"] .cards .card:hover .card-img::after {
+  transform: translateX(120%);
+}
+
+body[data-category="iphone"] .cards .card-body {
+  padding: 22px 22px 8px;
+  background: transparent !important;
+}
+
+body[data-category="iphone"] .cards .card-name {
+  margin: 0 0 8px;
+  color: #ffffff !important;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+body[data-category="iphone"] .cards .card-variant {
+  display: inline-block;
+  margin: 0 0 14px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #d8d8de !important;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+body[data-category="iphone"] .cards .card-price {
+  margin: 0;
+  color: #64b5ff !important;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  transition: text-shadow 0.3s ease;
+}
+
+body[data-category="iphone"] .cards .card:hover .card-price {
+  text-shadow: 0 0 18px rgba(41, 151, 255, 0.7);
+}
+
+body[data-category="iphone"] .cards .card-status {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(255, 69, 58, 0.2) !important;
+  color: #ff8a80 !important;
+  font-size: 12px;
+}
+
+body[data-category="iphone"] .cards .card-actions {
+  gap: 10px;
+  padding: 16px 22px 24px;
+  background: transparent !important;
+}
+
+body[data-category="iphone"] .cards .card-actions .btn {
+  padding: 12px 10px;
+}
+
+body[data-category="iphone"] .cards .btn.buy::after {
+  content: " \2192";
+  display: inline-block;
+  transition: transform 0.25s ease;
+}
+
+body[data-category="iphone"] .cards .btn.buy:hover:not(:disabled)::after {
+  transform: translateX(5px);
+}
+
+body[data-category="iphone"] .cards .btn.buy:disabled {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  color: #8e8e93 !important;
+  box-shadow: none;
+}
+
+body[data-category="iphone"] .cards .btn.buy:disabled::after {
+  content: "";
+}
+
+body[data-category="iphone"] .cards .btn.fav {
+  background: rgba(255, 255, 255, 0.07) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  color: #f5f5f7 !important;
+}
+
+body[data-category="iphone"] .cards .btn.fav:hover:not(:disabled) {
+  background: rgba(255, 55, 95, 0.16) !important;
+  border-color: rgba(255, 55, 95, 0.7) !important;
+  color: #ff8aa0 !important;
+  transform: translateY(-3px);
+}
+
+body[data-category="iphone"] .cards .btn.fav.active {
+  background: rgba(255, 55, 95, 0.2) !important;
+  border-color: #ff375f !important;
+  color: #ff8aa0 !important;
+  box-shadow: 0 0 18px rgba(255, 55, 95, 0.3);
+  animation: ip-heart 0.45s ease;
+}
+
+body[data-category="iphone"] .empty {
+  padding: 70px 0;
+  color: #a1a1a6;
+  font-size: 18px;
+}
+
+body[data-category="iphone"] .footer {
+  position: relative;
+  margin-top: 40px;
+  padding: 56px 24px 26px;
+  background: #08080b !important;
+  border-top: 0 !important;
+  color: #8e8e93;
+}
+
+body[data-category="iphone"] .footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #2997ff, #bf5af2, #ff375f, transparent);
+}
+
+body[data-category="iphone"] .footer-inner {
+  gap: 48px;
+}
+
+body[data-category="iphone"] .footer-brand strong {
+  color: #fff !important;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  text-shadow: 0 0 24px rgba(41, 151, 255, 0.5);
+}
+
+body[data-category="iphone"] .footer-brand p {
+  color: #8e8e93;
+}
+
+body[data-category="iphone"] .footer-col h4 {
+  display: inline-block;
+  margin-bottom: 14px;
+  color: #f5f5f7 !important;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+body[data-category="iphone"] .footer-col h4::after {
+  content: "";
+  display: block;
+  width: 60%;
+  height: 2px;
+  margin-top: 6px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #2997ff, transparent);
+}
+
+body[data-category="iphone"] .footer-col a {
+  position: relative;
+  width: fit-content;
+  color: #8e8e93 !important;
+  transition: color 0.2s ease, transform 0.25s ease;
+}
+
+body[data-category="iphone"] .footer-col a::before {
+  content: "\2192";
+  position: absolute;
+  left: -18px;
+  color: #2997ff;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+body[data-category="iphone"] .footer-col a:hover {
+  color: #fff !important;
+  transform: translateX(18px);
+}
+
+body[data-category="iphone"] .footer-col a:hover::before {
+  opacity: 1;
+}
+
+body[data-category="iphone"] .footer-copy {
+  border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: #6e6e73;
+}
+
+@keyframes ip-rise {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes ip-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-14px); }
+}
+
+@keyframes ip-heart {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+
+@media (max-width: 999px) {
+  body[data-category="iphone"] .hero {
+    min-height: 0;
+    padding: 72px 20px 56px;
+  }
+
+  body[data-category="iphone"] .hero::before,
+  body[data-category="iphone"] .hero::after {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  body[data-category="iphone"] .hero .search {
+    width: 100%;
+  }
+
+  body[data-category="iphone"] .hero .search input[type="search"] {
+    flex: 1 1 auto;
+    width: auto;
+  }
+
+  body[data-category="iphone"] .cards .card-img {
+    height: 230px;
+  }
+
+  body[data-category="iphone"] .cards:hover .card:not(:hover) {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-category="iphone"] *,
+  body[data-category="iphone"] *::before,
+  body[data-category="iphone"] *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

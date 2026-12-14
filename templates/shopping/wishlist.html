@@ -1,0 +1,30 @@
+{% extends 'includes/base.html' %}{% load static %}{% block title %}Favourites · I Store{% endblock %}{% block extra_css %}<link rel="stylesheet" href="{% static 'css/favourite.css' %}" />{% endblock %}{% block main %}
+<main class="favourite-page">
+  <div class="favourite-heading">
+    <p class="eyebrow">YOUR COLLECTION</p>
+    <h1>My Favourites ❤️</h1>
+    <p>All your saved products in one place.</p>
+  </div>
+  {% include 'includes/messages.html' %}
+  <div id="favourite-list" class="favourite-list">
+    {% for i in items %}
+    <article class="favourite-card">
+      {% if i.product.image %}<img src="{{ i.product.image }}" alt="{{ i.product.name }}" loading="lazy" referrerpolicy="no-referrer" />{% endif %}
+      <h2>{{ i.product.name }}</h2>
+      <p>{{ i.product.series }} {{ i.product.variant|default:"" }}</p>
+      <p>Rs {{ i.product.price|floatformat:"0g" }}</p>
+      <p>Description: {{ i.description }}</p>
+      <p>Reason: {{ i.reason }}</p>
+      <span class="priority {{ i.priority|lower }}">{{ i.priority }} Priority</span>
+      {% if i.notes %}<p>Notes: {{ i.notes }}</p>{% endif %}
+      <div class="favourite-actions">
+        <a class="fav-edit" href="{% url 'shopping:add_favourite' i.product.pk %}">Edit</a>
+        <form method="post" action="{% url 'shopping:remove_wishlist' i.pk %}">{% csrf_token %}<button type="submit" class="fav-remove">Remove</button></form>
+      </div>
+    </article>
+    {% empty %}
+    <p class="empty">You have no favourite products yet.</p>
+    {% endfor %}
+  </div>
+</main>
+{% endblock %}
